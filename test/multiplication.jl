@@ -14,7 +14,6 @@ using Test
     x_dense = copy(x_butterfly)
 
     y = rand(dim, dim)
-    z = zeros(dim, dim)
 
     @test isapprox(x_dense * y, x_butterfly * y)
     @test isapprox(y * x_dense, y * x_butterfly)
