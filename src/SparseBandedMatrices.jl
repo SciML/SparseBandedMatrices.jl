@@ -101,7 +101,7 @@ end
 
 function Base.getindex(M::SparseBandedMatrix{T}, i::Int, j::Int, I::Int...) where {T}
     @boundscheck checkbounds(M, i, j, I...)
-    rows, cols = size(M)
+    rows = size(M, 1)
     wanted_ind = rows - i + j
     ind = searchsortedfirst(M.indices, wanted_ind)
     if (ind <= length(M.indices) && M.indices[ind] == wanted_ind)
@@ -178,7 +178,7 @@ julia> findall(!iszero, Matrix(matrix))
 ```
 """
 function setdiagonal!(M::SparseBandedMatrix{T}, diagvals, lower::Bool) where {T}
-    rows, cols = size(M)
+    rows = size(M, 1)
     if length(diagvals) > rows
         error("size of diagonal is too big for the matrix")
     end
